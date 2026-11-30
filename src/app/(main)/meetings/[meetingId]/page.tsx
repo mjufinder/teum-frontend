@@ -547,6 +547,7 @@ function MeetingDetail() {
 
           <InviteLinkCard
             meetingId={meetingId}
+            meetingName={meeting.name}
             isAdmin={isAdmin}
             initialInviteCode={meeting.invite_code ?? null}
           />

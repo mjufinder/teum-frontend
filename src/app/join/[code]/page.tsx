@@ -73,7 +73,7 @@ function JoinContent() {
               </span>
               <div>
                 <p className="text-xs font-semibold text-neon">모임 초대</p>
-                <h1 className="mt-1 text-xl font-bold text-ink-text">{preview.name}</h1>
+                <h1 className="mt-1 text-xl font-bold text-ink-text">{preview.meeting_name}</h1>
                 {preview.description && (
                   <p className="mt-1.5 text-sm text-ink-text-3">{preview.description}</p>
                 )}
