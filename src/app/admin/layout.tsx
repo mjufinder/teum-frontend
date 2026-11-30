@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell, LayoutDashboard, Users } from "lucide-react";
+import { Bell, LayoutDashboard, Layers, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
@@ -13,6 +13,7 @@ import type { UserOut } from "@/types/user";
 const NAV = [
   { href: "/admin", label: "개요", icon: LayoutDashboard, exact: true },
   { href: "/admin/users", label: "유저 관리", icon: Users },
+  { href: "/admin/meetings", label: "모임 관리", icon: Layers },
   { href: "/admin/notices", label: "공지 관리", icon: Bell },
 ];
 

@@ -1,5 +1,5 @@
 import { authFetch } from "@/lib/api";
-import type { AdminStats, AdminUser, AdminUserListOut } from "@/types/admin";
+import type { AdminMeetingListOut, AdminStats, AdminUser, AdminUserListOut, DailySignup } from "@/types/admin";
 
 const BASE = "/api/v1/admin";
 
@@ -20,4 +20,18 @@ export function updateUserRole(userId: number, role: "USER" | "ADMIN") {
     method: "PATCH",
     body: JSON.stringify({ role }),
   });
+}
+
+export function getDailySignups(days = 14) {
+  return authFetch<DailySignup[]>(`${BASE}/stats/signups?days=${days}`);
+}
+
+export function getAdminMeetings(page = 1, q?: string) {
+  const params = new URLSearchParams({ page: String(page), page_size: String(ADMIN_PAGE_SIZE) });
+  if (q) params.set("q", q);
+  return authFetch<AdminMeetingListOut>(`${BASE}/meetings?${params}`);
+}
+
+export function deleteAdminMeeting(meetingId: number) {
+  return authFetch<void>(`${BASE}/meetings/${meetingId}`, { method: "DELETE" });
 }

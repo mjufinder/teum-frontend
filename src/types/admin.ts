@@ -22,3 +22,22 @@ export interface AdminUserListOut {
   page: number;
   page_size: number;
 }
+
+export interface DailySignup {
+  date: string;
+  count: number;
+}
+
+export interface AdminMeeting {
+  meeting_id: number;
+  name: string;
+  description: string | null;
+  created_at: string;
+}
+
+export interface AdminMeetingListOut {
+  items: AdminMeeting[];
+  total: number;
+  page: number;
+  page_size: number;
+}

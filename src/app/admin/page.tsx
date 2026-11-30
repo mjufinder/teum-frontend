@@ -1,11 +1,12 @@
 "use client";
 
-import { Bell, Layers, Users, UserPlus } from "lucide-react";
+import { Bell, Layers, UserPlus, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import SignupChart from "@/components/admin/SignupChart";
 import { ApiError } from "@/lib/api";
-import { getAdminStats } from "@/lib/admin";
-import type { AdminStats } from "@/types/admin";
+import { getAdminStats, getDailySignups } from "@/lib/admin";
+import type { AdminStats, DailySignup } from "@/types/admin";
 
 interface StatCardProps {
   label: string;
@@ -33,12 +34,16 @@ function StatCard({ label, value, icon: Icon, sub }: StatCardProps) {
 
 export default function AdminOverviewPage() {
   const [stats, setStats] = useState<AdminStats | null>(null);
+  const [signups, setSignups] = useState<DailySignup[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     getAdminStats()
       .then(setStats)
       .catch((e) => setError(e instanceof ApiError ? e.message : "통계를 불러오지 못했어요."));
+    getDailySignups(14)
+      .then(setSignups)
+      .catch(() => {});
   }, []);
 
   return (
@@ -54,17 +59,20 @@ export default function AdminOverviewPage() {
         </div>
       )}
 
+      {/* 통계 카드 */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <StatCard label="전체 유저" value={stats?.total_users ?? null} icon={Users} />
-        <StatCard
-          label="오늘 가입"
-          value={stats?.new_users_today ?? null}
-          icon={UserPlus}
-          sub="신규"
-        />
+        <StatCard label="오늘 가입" value={stats?.new_users_today ?? null} icon={UserPlus} sub="신규" />
         <StatCard label="전체 공지" value={stats?.total_notices ?? null} icon={Bell} />
         <StatCard label="전체 모임" value={stats?.total_meetings ?? null} icon={Layers} />
       </div>
+
+      {/* 일별 가입자 차트 */}
+      {signups ? (
+        <SignupChart data={signups} />
+      ) : (
+        <div className="h-48 animate-pulse rounded-[12px] bg-ink-1 border border-ink-line" />
+      )}
     </div>
   );
 }
