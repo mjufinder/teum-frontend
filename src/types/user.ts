@@ -3,4 +3,5 @@ export interface UserOut {
   name: string;
   major: string | null;
   profile_completed: boolean;
+  role?: "USER" | "ADMIN";
 }
