@@ -25,7 +25,8 @@ export default function InviteLinkCard({
     initialInviteCode
       ? {
           invite_code: initialInviteCode,
-          invite_url: `${typeof window !== "undefined" ? window.location.origin : ""}/join/${initialInviteCode}`,
+          invite_path: `/join/${initialInviteCode}`,
+          expires_at: "",
         }
       : null
   );
@@ -40,7 +41,7 @@ export default function InviteLinkCard({
   const inviteUrl = inviteData
     ? typeof window !== "undefined"
       ? `${window.location.origin}/join/${inviteData.invite_code}`
-      : inviteData.invite_url
+      : `/join/${inviteData.invite_code}`
     : null;
 
   useEffect(() => {
